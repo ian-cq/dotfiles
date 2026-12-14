@@ -1,0 +1,56 @@
+# Brewfile — lean core CLI toolchain for an SRE workstation.
+#
+# Scope: the tools actually used day-to-day — Terraform, Kubernetes, Ghostty,
+# Helix, GitUI — plus the shell/search/git plumbing they depend on. Everything
+# here is cross-platform (macOS + Linuxbrew). GUI apps live in Brewfile.casks
+# and are opt-in.
+#
+# This variant layers the network/DNS/remote-session tooling a homeserver
+# actually gets used for. Anything that cannot come from Homebrew is listed at
+# the bottom under "Not installable via Homebrew" — read it, don't uncomment it.
+#
+#   brew bundle --file=homebrew/Brewfile          # core (installed by setup)
+#   brew bundle --file=homebrew/Brewfile.casks    # optional GUI apps (macOS)
+#   brew bundle --file=homebrew/Brewfile.Linux    # optional homeserver setup
+
+# --- Shell & core plumbing --------------------------------------------------
+brew "git"
+brew "stow"            # symlink manager used by the installer
+brew "coreutils"
+brew "findutils"
+brew "moreutils"
+brew "wget"
+brew "tree"
+brew "watch"
+brew "zip"
+brew "unzip"
+brew "ansible"         # drives the ansible/ tree in this repo
+
+# --- Search / files / diff --------------------------------------------------
+brew "jq"
+brew "yq"
+brew "dust"            # `du` replacement (aliased)
+
+# --- Editors / TUIs / sessions ----------------------------------------------
+brew "vim"
+brew "btop"            # resource monitor (CPU/mem/disk/net/process)
+brew "tmux"            # persistent sessions over SSH
+
+# --- Transfer ---------------------------------------------------------------
+brew "rsync"           # brew build is newer than most distro baselines
+
+# --- Network utilities ------------------------------------------------------
+brew "tailscale"
+brew "inetutils"       # traceroute, telnet, ftp; ping/whois land as gping/gwhois on Linux
+brew "mtr"             # rolling ping + traceroute (needs sudo for raw ICMP)
+brew "lsof"            # open files / listening sockets (`lsof -i`)
+brew "tcpdump"         # packet capture (needs root or CAP_NET_RAW)
+brew "nmap"            # port scan + service fingerprinting; also ships ncat/nping
+brew "bandwhich"       # bandwidth by process/connection (needs root)
+brew "netcat"          # GNU `nc` (nmap's is `ncat`, they coexist)
+brew "ngrep"           # grep over packet payloads
+brew "whois"           # referral-chasing client (inetutils ships a plainer one)
+
+# --- DNS utilities ----------------------------------------------------------
+brew "bind"            # dig, host, nslookup, mdig
+brew "dnstracer"       # walk the delegation chain from the root
